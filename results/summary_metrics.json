@@ -1,0 +1,225 @@
+{
+  "execution_timestamp": "2026-10-15 14:09:10",
+  "total_runtime_seconds": 74.97,
+  "module_1": {
+    "nodes": 4039,
+    "edges": 88234,
+    "avg_degree": 43.691,
+    "median_degree": 25.0,
+    "max_degree": 1045,
+    "density": 0.01082,
+    "avg_clustering": 0.6055,
+    "transitivity": 0.5192
+  },
+  "module_2": [
+    {
+      "Network Model": "Real Facebook",
+      "Nodes (N)": 4039,
+      "Edges (E)": 88234,
+      "Avg Degree (<k>)": 43.69,
+      "Max Degree": 1045,
+      "Density": 0.01082,
+      "Clustering Coeff (C)": 0.6055,
+      "Transitivity (T)": 0.5192,
+      "Degree Assortativity (r)": 0.0636
+    },
+    {
+      "Network Model": "Erdos-Renyi (Random)",
+      "Nodes (N)": 4039,
+      "Edges (E)": 87553,
+      "Avg Degree (<k>)": 43.35,
+      "Max Degree": 67,
+      "Density": 0.010736,
+      "Clustering Coeff (C)": 0.0108,
+      "Transitivity (T)": 0.0108,
+      "Degree Assortativity (r)": 0.0031
+    },
+    {
+      "Network Model": "Barabasi-Albert (Scale-Free)",
+      "Nodes (N)": 4039,
+      "Edges (E)": 88374,
+      "Avg Degree (<k>)": 43.76,
+      "Max Degree": 522,
+      "Density": 0.010837,
+      "Clustering Coeff (C)": 0.0382,
+      "Transitivity (T)": 0.0366,
+      "Degree Assortativity (r)": -0.0111
+    }
+  ],
+  "module_3": {
+    "total_nodes": 4039,
+    "anomalies_detected": 61,
+    "top_anomalies": [
+      {
+        "node_id": 107,
+        "degree": 1045,
+        "clustering": 0.049038479165520905,
+        "betweenness": 0.4980710629706792,
+        "anomaly_label": -1,
+        "anomaly_score": -0.21013139165224237
+      },
+      {
+        "node_id": 1684,
+        "degree": 792,
+        "clustering": 0.044774546986936364,
+        "betweenness": 0.3575763524969106,
+        "anomaly_label": -1,
+        "anomaly_score": -0.2055838801269394
+      },
+      {
+        "node_id": 1912,
+        "degree": 755,
+        "clustering": 0.10548597326400477,
+        "betweenness": 0.22957518514373518,
+        "anomaly_label": -1,
+        "anomaly_score": -0.20331933807969627
+      },
+      {
+        "node_id": 3437,
+        "degree": 547,
+        "clustering": 0.032230414314509376,
+        "betweenness": 0.20559988336872398,
+        "anomaly_label": -1,
+        "anomaly_score": -0.20275415951901932
+      },
+      {
+        "node_id": 0,
+        "degree": 347,
+        "clustering": 0.04196165314587463,
+        "betweenness": 0.15332028767509895,
+        "anomaly_label": -1,
+        "anomaly_score": -0.19600175946590703
+      },
+      {
+        "node_id": 348,
+        "degree": 229,
+        "clustering": 0.12303684976633725,
+        "betweenness": 0.034111351085285985,
+        "anomaly_label": -1,
+        "anomaly_score": -0.1635713655918135
+      },
+      {
+        "node_id": 860,
+        "degree": 2,
+        "clustering": 0.0,
+        "betweenness": 0.050458803876195765,
+        "anomaly_label": -1,
+        "anomaly_score": -0.1596511173623858
+      },
+      {
+        "node_id": 698,
+        "degree": 68,
+        "clustering": 0.13125548726953468,
+        "betweenness": 0.09326627608643802,
+        "anomaly_label": -1,
+        "anomaly_score": -0.15837446702995783
+      },
+      {
+        "node_id": 1085,
+        "degree": 66,
+        "clustering": 0.24382284382284383,
+        "betweenness": 0.1408692046868224,
+        "anomaly_label": -1,
+        "anomaly_score": -0.14612745630282054
+      },
+      {
+        "node_id": 563,
+        "degree": 91,
+        "clustering": 0.18485958485958487,
+        "betweenness": 0.053238830698839175,
+        "anomaly_label": -1,
+        "anomaly_score": -0.1451528469165445
+      }
+    ]
+  },
+  "module_4": [
+    {
+      "Fraction Removed (f)": "0.00",
+      "Nodes Removed": 0,
+      "Random Removal (Mean LCC/N0)": 1.0,
+      "Random Removal (Std Dev)": 0.0,
+      "Degree Attack (LCC/N0)": 1.0,
+      "Betweenness Attack (LCC/N0)": 1.0
+    },
+    {
+      "Fraction Removed (f)": "0.05",
+      "Nodes Removed": 201,
+      "Random Removal (Mean LCC/N0)": 0.9433,
+      "Random Removal (Std Dev)": 0.0135,
+      "Degree Attack (LCC/N0)": 0.9282,
+      "Betweenness Attack (LCC/N0)": 0.2996
+    },
+    {
+      "Fraction Removed (f)": "0.10",
+      "Nodes Removed": 403,
+      "Random Removal (Mean LCC/N0)": 0.8885,
+      "Random Removal (Std Dev)": 0.016,
+      "Degree Attack (LCC/N0)": 0.8779,
+      "Betweenness Attack (LCC/N0)": 0.2154
+    },
+    {
+      "Fraction Removed (f)": "0.15",
+      "Nodes Removed": 605,
+      "Random Removal (Mean LCC/N0)": 0.8322,
+      "Random Removal (Std Dev)": 0.0201,
+      "Degree Attack (LCC/N0)": 0.7017,
+      "Betweenness Attack (LCC/N0)": 0.1956
+    },
+    {
+      "Fraction Removed (f)": "0.20",
+      "Nodes Removed": 807,
+      "Random Removal (Mean LCC/N0)": 0.7774,
+      "Random Removal (Std Dev)": 0.0227,
+      "Degree Attack (LCC/N0)": 0.6581,
+      "Betweenness Attack (LCC/N0)": 0.176
+    },
+    {
+      "Fraction Removed (f)": "0.25",
+      "Nodes Removed": 1009,
+      "Random Removal (Mean LCC/N0)": 0.7262,
+      "Random Removal (Std Dev)": 0.0205,
+      "Degree Attack (LCC/N0)": 0.4382,
+      "Betweenness Attack (LCC/N0)": 0.1552
+    },
+    {
+      "Fraction Removed (f)": "0.30",
+      "Nodes Removed": 1211,
+      "Random Removal (Mean LCC/N0)": 0.6636,
+      "Random Removal (Std Dev)": 0.0433,
+      "Degree Attack (LCC/N0)": 0.4008,
+      "Betweenness Attack (LCC/N0)": 0.1347
+    }
+  ],
+  "module_5": [
+    {
+      "Scenario": "Random Starting Node",
+      "Target Graph Nodes": 4039,
+      "Seed Strategy": "Random Node",
+      "Simulations": 40,
+      "Mean Spread (Nodes)": 403.28,
+      "Std Dev Spread": 523.82,
+      "Fraction of N0 Reached (%)": 9.98,
+      "Mean Cascade Steps": 11.55
+    },
+    {
+      "Scenario": "Top Hub (Intact Network)",
+      "Target Graph Nodes": 4039,
+      "Seed Strategy": "Node 107",
+      "Simulations": 40,
+      "Mean Spread (Nodes)": 1091.03,
+      "Std Dev Spread": 278.05,
+      "Fraction of N0 Reached (%)": 27.01,
+      "Mean Cascade Steps": 19.2
+    },
+    {
+      "Scenario": "Top Hub (Degraded Network, 10% Removal)",
+      "Target Graph Nodes": 3636,
+      "Seed Strategy": "Node 3830",
+      "Simulations": 40,
+      "Mean Spread (Nodes)": 21.8,
+      "Std Dev Spread": 17.74,
+      "Fraction of N0 Reached (%)": 0.54,
+      "Mean Cascade Steps": 7.52
+    }
+  ]
+}

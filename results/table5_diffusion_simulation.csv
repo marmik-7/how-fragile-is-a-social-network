@@ -1,0 +1,4 @@
+Scenario,Target Graph Nodes,Seed Strategy,Simulations,Mean Spread (Nodes),Std Dev Spread,Fraction of N0 Reached (%),Mean Cascade Steps
+Random Starting Node,4039,Random Node,40,403.28,523.82,9.98,11.55
+Top Hub (Intact Network),4039,Node 107,40,1091.03,278.05,27.01,19.2
+"Top Hub (Degraded Network, 10% Removal)",3636,Node 3830,40,21.8,17.74,0.54,7.52

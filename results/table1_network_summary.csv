@@ -1,0 +1,13 @@
+Metric,Value
+Total Nodes (N),"4,039"
+Total Edges (E),"88,234"
+Average Degree (<k>),43.6910
+Median Degree,25.0
+Min Degree,1
+Max Degree (Top Hub),1045
+Network Density (D),0.010820
+Average Clustering Coefficient (C),0.6055
+Global Transitivity (T),0.5192
+Number of Connected Components,1
+Largest Connected Component Size,"4,039"
+Fraction in Largest Component,100.0000%
