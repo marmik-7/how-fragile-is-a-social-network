@@ -1,6 +1,5 @@
 # How Fragile Is a Social Network?
 ## A Study of Network Structure, Growth, Anomalies, and Resilience
-**Undergraduate Social Network Analysis (SNA) Mini-Project**
 
 ---
 
@@ -8,19 +7,6 @@
 This project presents an empirical investigation into the structural characteristics, generative growth dynamics, structural anomalies, attack resilience, and information transmission properties of real-world human social connectivity using the **Stanford SNAP Facebook Combined Ego Networks** dataset ($N = 4,039$ nodes, $E = 88,234$ edges).
 
 Designed specifically for an undergraduate Social Network Analysis course, the project avoids complex dashboards or heavyweight web applications in favor of rigorous Python analysis, academic visualizations, reproducible simulations, and a comprehensive research report.
-
----
-
-## 👥 Four-Member Student Work Allocation
-
-| Team Member | Assigned Responsibility | Primary Deliverables & Contributions |
-| :--- | :--- | :--- |
-| **Member 1** | **Module 1**: Dataset Curation, Network Statistics & Visualizations | Automated dataset download, NetworkX graph parsing, baseline topological metric calculations (degree, density, clustering, components), linear & log-log degree distributions, core backbone (k-core) and ego network visualizations. |
-| **Member 2** | **Module 2**: Network Growth Model Comparison | Implementation and parameterization of Erdős–Rényi (random) and Barabási–Albert (preferential attachment) generative models, comparative topology analysis, log-log degree distribution overlays, and structural comparison charts. |
-| **Member 3** | **Modules 3 & 4**: Structural Anomaly Detection & Network Resilience Experiments | Multidimensional feature extraction (degree, clustering, approx betweenness), Isolation Forest outlier classification, multi-strategy node removal experiments (random vs degree attack vs betweenness attack), and relative LCC percolation resilience curves. |
-| **Member 4** | **Module 5**: Information Diffusion Simulation & Academic Compilation | Independent Cascade (IC) stochastic diffusion engine, multi-scenario cascade benchmarking (random seed vs top hub vs degraded network hub), cross-module pipeline integration, and academic report compilation. |
-
-*Note: All four members contributed to analyzing the empirical findings and preparing for the viva voce presentation.*
 
 ---
 
@@ -59,26 +45,26 @@ Designed specifically for an undergraduate Social Network Analysis course, the p
 ```
 SNA Project/
 ├── data/
-│   └── facebook_combined.txt.gz      # Stanford SNAP dataset (downloaded automatically)
+│   └── facebook_combined.txt.gz         # Stanford SNAP dataset (downloaded automatically)
 ├── results/
-│   ├── fig1_network_visualization.png # Core backbone and ego network plots
-│   ├── fig2_degree_distribution.png   # Linear and log-log degree distributions
-│   ├── fig3_model_comparison.png      # Real vs ER vs BA comparative plots
-│   ├── fig4_structural_anomalies.png  # Isolation Forest anomaly scatter plots
-│   ├── fig5_network_resilience.png    # Relative LCC resilience curves
-│   ├── fig6_information_diffusion.png # Independent Cascade reach bar chart & steps
-│   ├── table1_network_summary.csv     # Baseline network summary statistics
-│   ├── table2_model_comparison.csv    # Comparative model metrics
-│   ├── table3_structural_anomalies.csv# All 61 flagged outlier nodes
-│   ├── table4_resilience_analysis.csv # Node removal percolation data
-│   ├── table5_diffusion_simulation.csv# Information diffusion reach and duration
-│   └── summary_metrics.json          # Machine-readable comprehensive metrics log
-├── Network_Resilience_Analysis.ipynb  # Complete executable Jupyter Notebook
-├── project_report.md                  # Comprehensive academic mini-project report
-├── requirements.txt                   # Required Python libraries
-├── run_analysis.py                    # Standalone end-to-end Python script
-├── build_notebook.py                  # Script used to generate the notebook
-└── README.md                          # Project documentation and instructions
+│   ├── fig1_network_visualization.png   # Core backbone and ego network plots
+│   ├── fig2_degree_distribution.png     # Linear and log-log degree distributions
+│   ├── fig3_model_comparison.png        # Real vs ER vs BA comparative plots
+│   ├── fig4_structural_anomalies.png    # Isolation Forest anomaly scatter plots
+│   ├── fig5_network_resilience.png      # Relative LCC resilience curves
+│   ├── fig6_information_diffusion.png   # Independent Cascade reach bar chart & steps
+│   ├── table1_network_summary.csv       # Baseline network summary statistics
+│   ├── table2_model_comparison.csv      # Comparative model metrics
+│   ├── table3_structural_anomalies.csv  # All 61 flagged outlier nodes
+│   ├── table4_resilience_analysis.csv   # Node removal percolation data
+│   ├── table5_diffusion_simulation.csv  # Information diffusion reach and duration
+│   └── summary_metrics.json             # Machine-readable comprehensive metrics log
+├── Network_Resilience_Analysis.ipynb    # Complete executable Jupyter Notebook
+├── project_report.md                    # Comprehensive academic mini-project report
+├── requirements.txt                     # Required Python libraries
+├── run_analysis.py                      # Standalone end-to-end Python script
+├── build_notebook.py                    # Script used to generate the notebook
+└── README.md                            # Project documentation and instructions
 ```
 
 ---
@@ -142,13 +128,3 @@ Total execution time is approximately **70–85 seconds**.
 | **Module 4** | 5% Node Removal ($f=0.05$) | Random Failure: **94.33%** LCC | Degree Attack: **92.82%**; Betweenness Attack: **29.96%** |
 | **Module 4** | 30% Node Removal ($f=0.30$) | Random Failure: **66.36%** LCC | Degree Attack: **40.08%**; Betweenness Attack: **13.47%** |
 | **Module 5** | Diffusion Reach ($p=0.03$) | Intact Hub: **27.01%** (1,091 nodes) | Random Seed: **9.98%**; Degraded Hub: **0.54%** (21.8 nodes) |
-
----
-
-## 📜 Academic References
-1. J. McAuley and J. Leskovec. *Learning to Discover Social Circles in Ego Networks*. In NeurIPS, 2012. SNAP Dataset: [https://snap.stanford.edu/data/egonets-Facebook.html](https://snap.stanford.edu/data/egonets-Facebook.html).
-2. A.-L. Barabási and R. Albert. *Emergence of scaling in random networks*. Science, 286(5439):509–512, 1999.
-3. P. Erdős and A. Rényi. *On the evolution of random graphs*. Publ. Math. Inst. Hung. Acad. Sci., 5:17–61, 1960.
-4. R. Albert, H. Jeong, and A.-L. Barabási. *Error and attack tolerance of complex networks*. Nature, 406(6794):378–382, 2000.
-5. D. Kempe, J. Kleinberg, and É. Tardos. *Maximizing the spread of influence through a social network*. In ACM KDD, 2003.
-6. F. T. Liu, K. M. Ting, and Z.-H. Zhou. *Isolation Forest*. In IEEE ICDM, 2008.
