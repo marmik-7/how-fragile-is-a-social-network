@@ -1,4 +1,4 @@
 Network Model,Nodes (N),Edges (E),Avg Degree (<k>),Max Degree,Density,Clustering Coeff (C),Transitivity (T),Degree Assortativity (r)
 Real Facebook,4039,88234,43.69,1045,0.01082,0.6055,0.5192,0.0636
 Erdos-Renyi (Random),4039,87553,43.35,67,0.010736,0.0108,0.0108,0.0031
-Barabasi-Albert (Scale-Free),4039,88374,43.76,522,0.010837,0.0382,0.0366,-0.0111
+Barabasi-Albert (Preferential Attachment),4039,88374,43.76,522,0.010837,0.0382,0.0366,-0.0111

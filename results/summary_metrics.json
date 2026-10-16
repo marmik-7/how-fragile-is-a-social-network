@@ -1,6 +1,6 @@
 {
-  "execution_timestamp": "2026-10-15 14:09:10",
-  "total_runtime_seconds": 74.97,
+  "execution_timestamp": "2026-10-17 01:27:50",
+  "total_runtime_seconds": 68.12,
   "module_1": {
     "nodes": 4039,
     "edges": 88234,
@@ -35,7 +35,7 @@
       "Degree Assortativity (r)": 0.0031
     },
     {
-      "Network Model": "Barabasi-Albert (Scale-Free)",
+      "Network Model": "Barabasi-Albert (Preferential Attachment)",
       "Nodes (N)": 4039,
       "Edges (E)": 88374,
       "Avg Degree (<k>)": 43.76,
@@ -138,56 +138,56 @@
       "Nodes Removed": 0,
       "Random Removal (Mean LCC/N0)": 1.0,
       "Random Removal (Std Dev)": 0.0,
-      "Degree Attack (LCC/N0)": 1.0,
-      "Betweenness Attack (LCC/N0)": 1.0
+      "Targeted Hub Removal (LCC/N0)": 1.0,
+      "Targeted Bridge Removal (LCC/N0)": 1.0
     },
     {
       "Fraction Removed (f)": "0.05",
       "Nodes Removed": 201,
       "Random Removal (Mean LCC/N0)": 0.9433,
       "Random Removal (Std Dev)": 0.0135,
-      "Degree Attack (LCC/N0)": 0.9282,
-      "Betweenness Attack (LCC/N0)": 0.2996
+      "Targeted Hub Removal (LCC/N0)": 0.9282,
+      "Targeted Bridge Removal (LCC/N0)": 0.2996
     },
     {
       "Fraction Removed (f)": "0.10",
       "Nodes Removed": 403,
       "Random Removal (Mean LCC/N0)": 0.8885,
       "Random Removal (Std Dev)": 0.016,
-      "Degree Attack (LCC/N0)": 0.8779,
-      "Betweenness Attack (LCC/N0)": 0.2154
+      "Targeted Hub Removal (LCC/N0)": 0.8779,
+      "Targeted Bridge Removal (LCC/N0)": 0.2154
     },
     {
       "Fraction Removed (f)": "0.15",
       "Nodes Removed": 605,
       "Random Removal (Mean LCC/N0)": 0.8322,
       "Random Removal (Std Dev)": 0.0201,
-      "Degree Attack (LCC/N0)": 0.7017,
-      "Betweenness Attack (LCC/N0)": 0.1956
+      "Targeted Hub Removal (LCC/N0)": 0.7017,
+      "Targeted Bridge Removal (LCC/N0)": 0.1956
     },
     {
       "Fraction Removed (f)": "0.20",
       "Nodes Removed": 807,
       "Random Removal (Mean LCC/N0)": 0.7774,
       "Random Removal (Std Dev)": 0.0227,
-      "Degree Attack (LCC/N0)": 0.6581,
-      "Betweenness Attack (LCC/N0)": 0.176
+      "Targeted Hub Removal (LCC/N0)": 0.6581,
+      "Targeted Bridge Removal (LCC/N0)": 0.176
     },
     {
       "Fraction Removed (f)": "0.25",
       "Nodes Removed": 1009,
       "Random Removal (Mean LCC/N0)": 0.7262,
       "Random Removal (Std Dev)": 0.0205,
-      "Degree Attack (LCC/N0)": 0.4382,
-      "Betweenness Attack (LCC/N0)": 0.1552
+      "Targeted Hub Removal (LCC/N0)": 0.4382,
+      "Targeted Bridge Removal (LCC/N0)": 0.1552
     },
     {
       "Fraction Removed (f)": "0.30",
       "Nodes Removed": 1211,
       "Random Removal (Mean LCC/N0)": 0.6636,
       "Random Removal (Std Dev)": 0.0433,
-      "Degree Attack (LCC/N0)": 0.4008,
-      "Betweenness Attack (LCC/N0)": 0.1347
+      "Targeted Hub Removal (LCC/N0)": 0.4008,
+      "Targeted Bridge Removal (LCC/N0)": 0.1347
     }
   ],
   "module_5": [

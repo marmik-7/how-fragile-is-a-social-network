@@ -155,46 +155,41 @@ def module_1_network_analysis(G):
     plt.close()
     print(f"Saved: {fig2_path}")
 
-    # --- Plot 2: Network Visualization ---
-    # The Facebook dataset is a union of 10 ego networks. Directly plotting all 88,234 edges creates a solid black blob.
-    # An academically rigorous, readable presentation shows:
-    # 1. Macro Core Backbone: k-core subgraph (k >= 35) showing the interconnected ego-hub structure.
-    # 2. Micro Ego Network: 1-hop neighborhood of primary ego node (Node 107) colored by clustering.
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7.5), dpi=300)
+    # --- Plot 2: Network Visualization & Structural Properties ---
+    # To provide a readable visual layout of network connectivity (avoiding an unreadable hairball),
+    # we visualize the network's interconnected core structure alongside the
+    # distribution of local clustering coefficients across all nodes.
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7), dpi=300)
 
-    # Panel A: Core Backbone (k-core decomposition, k=35)
-    kcore = nx.k_core(G, k=35)
-    core_degrees = dict(kcore.degree())
-    pos_core = nx.spring_layout(kcore, seed=42, k=0.18, iterations=50)
-    node_sizes = [core_degrees[n] * 0.4 for n in kcore.nodes()]
-    clustering_dict = nx.clustering(kcore)
-    node_colors = [clustering_dict[n] for n in kcore.nodes()]
+    # Panel A: Network Structure Layout (Visual representation of dense connectivity)
+    core_nodes = [n for n, d in G.degree() if d >= 40]
+    G_core = G.subgraph(core_nodes)
+    pos_core = nx.spring_layout(G_core, seed=42, k=0.18, iterations=50)
+    core_deg = dict(G_core.degree())
+    clustering_dict = nx.clustering(G)
+    node_sizes = [core_deg[n] * 0.45 for n in G_core.nodes()]
+    node_colors = [clustering_dict[n] for n in G_core.nodes()]
 
-    nx.draw_networkx_edges(kcore, pos_core, ax=ax1, alpha=0.08, edge_color='#555555', width=0.5)
-    sc = ax1.scatter([pos_core[n][0] for n in kcore.nodes()],
-                     [pos_core[n][1] for n in kcore.nodes()],
+    nx.draw_networkx_edges(G_core, pos_core, ax=ax1, alpha=0.08, edge_color='#555555', width=0.5)
+    sc = ax1.scatter([pos_core[n][0] for n in G_core.nodes()],
+                     [pos_core[n][1] for n in G_core.nodes()],
                      c=node_colors, cmap='plasma', s=node_sizes, alpha=0.85, edgecolors='none')
-    ax1.set_title(f"A. Network Core Backbone (35-Core Subgraph: {kcore.number_of_nodes()} nodes, {kcore.number_of_edges()} edges)",
+    ax1.set_title(f"A. Network Structure Layout ({G_core.number_of_nodes()} core nodes, {G_core.number_of_edges()} edges)",
                   fontsize=12, fontweight='bold', pad=10)
     ax1.axis('off')
     cbar1 = plt.colorbar(sc, ax=ax1, fraction=0.04, pad=0.02)
     cbar1.set_label("Clustering Coefficient", fontsize=10)
 
-    # Panel B: Ego Network of Node 107 (Top central hub)
-    ego_node = 107
-    ego_graph = nx.ego_graph(G, ego_node, radius=1)
-    pos_ego = nx.spring_layout(ego_graph, seed=42, k=0.22, iterations=40)
-    ego_deg = dict(ego_graph.degree())
-    ego_sizes = [40 if n != ego_node else 250 for n in ego_graph.nodes()]
-    ego_color_vals = ['#d62728' if n == ego_node else '#1f77b4' for n in ego_graph.nodes()]
-
-    nx.draw_networkx_edges(ego_graph, pos_ego, ax=ax2, alpha=0.06, edge_color='#777777', width=0.4)
-    ax2.scatter([pos_ego[n][0] for n in ego_graph.nodes()],
-                [pos_ego[n][1] for n in ego_graph.nodes()],
-                c=ego_color_vals, s=ego_sizes, alpha=0.75, edgecolors='white', linewidths=0.3)
-    ax2.set_title(f"B. Ego Network of Primary Hub (Node {ego_node}: {ego_graph.number_of_nodes()} nodes, {ego_graph.number_of_edges()} edges)",
-                  fontsize=12, fontweight='bold', pad=10)
-    ax2.axis('off')
+    # Panel B: Local Clustering Coefficient Distribution
+    all_clustering = list(clustering_dict.values())
+    ax2.hist(all_clustering, bins=40, color='#6a1b9a', edgecolor='#4a148c', alpha=0.8, density=True)
+    ax2.axvline(avg_clustering, color='#d62728', linestyle='--', linewidth=2,
+                label=f'Mean Clustering (C = {avg_clustering:.4f})')
+    ax2.set_title("B. Local Clustering Coefficient Distribution", fontsize=12, fontweight='bold', pad=10)
+    ax2.set_xlabel("Clustering Coefficient (C)", fontsize=11)
+    ax2.set_ylabel("Probability Density", fontsize=11)
+    ax2.legend(frameon=True, facecolor='white', framealpha=0.9, fontsize=10)
+    ax2.grid(True, linestyle='--', alpha=0.5)
 
     plt.tight_layout()
     fig1_path = os.path.join(RESULTS_DIR, "fig1_network_visualization.png")
@@ -240,7 +235,7 @@ def module_2_growth_models(G, m1_stats):
     networks = {
         "Real Facebook": G,
         "Erdos-Renyi (Random)": G_er,
-        "Barabasi-Albert (Scale-Free)": G_ba
+        "Barabasi-Albert (Preferential Attachment)": G_ba
     }
 
     comparison_data = []
@@ -277,8 +272,8 @@ def module_2_growth_models(G, m1_stats):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6), dpi=300)
 
     # Panel A: Degree Distribution Overlay (Log-Log)
-    colors = {"Real Facebook": "#1f77b4", "Erdos-Renyi (Random)": "#2ca02c", "Barabasi-Albert (Scale-Free)": "#ff7f0e"}
-    markers = {"Real Facebook": "o", "Erdos-Renyi (Random)": "s", "Barabasi-Albert (Scale-Free)": "^"}
+    colors = {"Real Facebook": "#1f77b4", "Erdos-Renyi (Random)": "#2ca02c", "Barabasi-Albert (Preferential Attachment)": "#ff7f0e"}
+    markers = {"Real Facebook": "o", "Erdos-Renyi (Random)": "s", "Barabasi-Albert (Preferential Attachment)": "^"}
 
     for name, deg in deg_distributions.items():
         s = pd.Series(deg).value_counts().sort_index()
@@ -447,7 +442,7 @@ def module_4_resilience_analysis(G, betweenness):
         rand_mean = np.mean(random_lcc_fractions)
         rand_std = np.std(random_lcc_fractions)
 
-        # 2. Targeted Degree Attack (Hub removal)
+        # 2. Targeted Hub Removal (Degree-based)
         removed_deg = set(degree_ranked_nodes[:num_remove])
         G_deg = G.copy()
         G_deg.remove_nodes_from(removed_deg)
@@ -456,7 +451,7 @@ def module_4_resilience_analysis(G, betweenness):
         else:
             deg_lcc = 0.0
 
-        # 3. Targeted Betweenness Attack (Bridge removal)
+        # 3. Targeted Bridge Removal (Betweenness-based)
         removed_bet = set(betweenness_ranked_nodes[:num_remove])
         G_bet = G.copy()
         G_bet.remove_nodes_from(removed_bet)
@@ -470,8 +465,8 @@ def module_4_resilience_analysis(G, betweenness):
             "Nodes Removed": num_remove,
             "Random Removal (Mean LCC/N0)": round(rand_mean, 4),
             "Random Removal (Std Dev)": round(rand_std, 4),
-            "Degree Attack (LCC/N0)": round(deg_lcc, 4),
-            "Betweenness Attack (LCC/N0)": round(bet_lcc, 4)
+            "Targeted Hub Removal (LCC/N0)": round(deg_lcc, 4),
+            "Targeted Bridge Removal (LCC/N0)": round(bet_lcc, 4)
         })
 
     df_resilience = pd.DataFrame(results_resilience)
@@ -483,18 +478,18 @@ def module_4_resilience_analysis(G, betweenness):
     f_vals = [float(r["Fraction Removed (f)"]) * 100 for r in results_resilience]
     rand_means = [r["Random Removal (Mean LCC/N0)"] for r in results_resilience]
     rand_stds = [r["Random Removal (Std Dev)"] for r in results_resilience]
-    deg_lccs = [r["Degree Attack (LCC/N0)"] for r in results_resilience]
-    bet_lccs = [r["Betweenness Attack (LCC/N0)"] for r in results_resilience]
+    deg_lccs = [r["Targeted Hub Removal (LCC/N0)"] for r in results_resilience]
+    bet_lccs = [r["Targeted Bridge Removal (LCC/N0)"] for r in results_resilience]
 
     plt.figure(figsize=(10, 6.5), dpi=300)
-    plt.plot(f_vals, rand_means, 'o-', color='#2ca02c', linewidth=2.5, markersize=7, label='Random Node Failure (Avg 10 runs)')
+    plt.plot(f_vals, rand_means, 'o-', color='#2ca02c', linewidth=2.5, markersize=7, label='Random Node Removal (Avg 10 runs)')
     plt.fill_between(f_vals, np.array(rand_means) - np.array(rand_stds), np.array(rand_means) + np.array(rand_stds),
-                     color='#2ca02c', alpha=0.18, label='Random Failure (±1 Std Dev)')
-    plt.plot(f_vals, deg_lccs, 's--', color='#ff7f0e', linewidth=2.5, markersize=7, label='Targeted Degree Attack (Hub Removal)')
-    plt.plot(f_vals, bet_lccs, '^-.', color='#d62728', linewidth=2.5, markersize=8, label='Targeted Betweenness Attack (Bridge Removal)')
+                     color='#2ca02c', alpha=0.18, label='Random Node Removal (±1 Std Dev)')
+    plt.plot(f_vals, deg_lccs, 's--', color='#ff7f0e', linewidth=2.5, markersize=7, label='Targeted Hub Removal (Degree-based)')
+    plt.plot(f_vals, bet_lccs, '^-.', color='#d62728', linewidth=2.5, markersize=8, label='Targeted Bridge Removal (Betweenness-based)')
 
     plt.axhline(0.5, color='#999999', linestyle=':', alpha=0.7, label='50% Connectivity Threshold')
-    plt.title("Network Resilience: Relative Largest Connected Component vs. Node Removal", fontsize=13, fontweight='bold', pad=12)
+    plt.title("Network Resilience: Relative Largest Connected Component Under Node Removal", fontsize=13, fontweight='bold', pad=12)
     plt.xlabel("Fraction of Nodes Removed (%)", fontsize=11)
     plt.ylabel("Relative LCC Size (|LCC| / N₀)", fontsize=11)
     plt.xticks(f_vals, [f"{int(v)}%" for v in f_vals], fontsize=10)
