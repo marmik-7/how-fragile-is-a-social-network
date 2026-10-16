@@ -15,7 +15,7 @@ Designed specifically for an undergraduate Social Network Analysis course, the p
 1. **Module 1: Network Analysis and Visualization**
    - Verified real-world SNAP Facebook graph statistics: 4,039 nodes, 88,234 edges, average degree $\langle k \rangle = 43.69$, clustering coefficient $C = 0.6055$, density $D = 0.01082$.
    - Produced high-resolution linear and log-log degree distributions highlighting heavy-tailed, hub-dominated structure.
-   - Generated readable 2-panel visualizations of network structural layout and local clustering coefficient distribution.
+   - Generated a readable network visualization of a 150-node sample (node size by degree, color by clustering).
 
 2. **Module 2: Network Growth Model Comparison**
    - Synthesized comparable Erdős–Rényi ($p = 0.01082$) and Barabási–Albert preferential attachment ($m = 22$) graphs matching node count and average degree.
@@ -47,7 +47,7 @@ SNA Project/
 ├── data/
 │   └── facebook_combined.txt.gz         # Stanford SNAP dataset (downloaded automatically)
 ├── results/
-│   ├── fig1_network_visualization.png   # Network structure layout & clustering distribution
+│   ├── fig1_network_visualization.png   # Network sample visualization (150 nodes)
 │   ├── fig2_degree_distribution.png     # Linear and log-log degree distributions
 │   ├── fig3_model_comparison.png        # Real vs ER vs BA comparative plots
 │   ├── fig4_structural_anomalies.png    # Isolation Forest anomaly scatter plots

@@ -7,7 +7,7 @@ This script executes all 5 modules:
 - Module 1: Network Analysis and Visualization
 - Module 2: Network Growth Model Comparison (Real vs Erdős–Rényi vs Barabási–Albert)
 - Module 3: Structural Anomaly Detection (Isolation Forest)
-- Module 4: Network Resilience Analysis (Random vs Degree vs Betweenness attack)
+- Module 4: Network Resilience Analysis (Random, Hub, and Bridge Removal)
 - Module 5: Information Diffusion Simulation (Independent Cascade model)
 """
 
@@ -155,41 +155,31 @@ def module_1_network_analysis(G):
     plt.close()
     print(f"Saved: {fig2_path}")
 
-    # --- Plot 2: Network Visualization & Structural Properties ---
-    # To provide a readable visual layout of network connectivity (avoiding an unreadable hairball),
-    # we visualize the network's interconnected core structure alongside the
-    # distribution of local clustering coefficients across all nodes.
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7), dpi=300)
+    # --- Plot 2: Network Graph Visualization ---
+    # To provide a clear, readable visualization without an unreadable hairball of 4,039 nodes,
+    # we visualize a representative connected sample of 150 nodes.
+    # Node size reflects degree, and node color reflects local clustering coefficient.
+    plt.figure(figsize=(9, 7.5), dpi=300)
 
-    # Panel A: Network Structure Layout (Visual representation of dense connectivity)
-    core_nodes = [n for n, d in G.degree() if d >= 40]
-    G_core = G.subgraph(core_nodes)
-    pos_core = nx.spring_layout(G_core, seed=42, k=0.18, iterations=50)
-    core_deg = dict(G_core.degree())
+    sample_nodes = sorted(G.nodes(), key=lambda n: G.degree(n), reverse=True)[:150]
+    G_sample = G.subgraph(sample_nodes)
+    pos_sample = nx.spring_layout(G_sample, seed=42, k=0.25, iterations=50)
+
+    sample_deg = dict(G_sample.degree())
     clustering_dict = nx.clustering(G)
-    node_sizes = [core_deg[n] * 0.45 for n in G_core.nodes()]
-    node_colors = [clustering_dict[n] for n in G_core.nodes()]
+    node_sizes = [sample_deg[n] * 12 + 40 for n in G_sample.nodes()]
+    node_colors = [clustering_dict[n] for n in G_sample.nodes()]
 
-    nx.draw_networkx_edges(G_core, pos_core, ax=ax1, alpha=0.08, edge_color='#555555', width=0.5)
-    sc = ax1.scatter([pos_core[n][0] for n in G_core.nodes()],
-                     [pos_core[n][1] for n in G_core.nodes()],
-                     c=node_colors, cmap='plasma', s=node_sizes, alpha=0.85, edgecolors='none')
-    ax1.set_title(f"A. Network Structure Layout ({G_core.number_of_nodes()} core nodes, {G_core.number_of_edges()} edges)",
-                  fontsize=12, fontweight='bold', pad=10)
-    ax1.axis('off')
-    cbar1 = plt.colorbar(sc, ax=ax1, fraction=0.04, pad=0.02)
-    cbar1.set_label("Clustering Coefficient", fontsize=10)
+    nx.draw_networkx_edges(G_sample, pos_sample, alpha=0.15, edge_color='#666666', width=0.6)
+    sc = plt.scatter([pos_sample[n][0] for n in G_sample.nodes()],
+                     [pos_sample[n][1] for n in G_sample.nodes()],
+                     c=node_colors, cmap='viridis', s=node_sizes, alpha=0.9,
+                     edgecolors='black', linewidths=0.5)
 
-    # Panel B: Local Clustering Coefficient Distribution
-    all_clustering = list(clustering_dict.values())
-    ax2.hist(all_clustering, bins=40, color='#6a1b9a', edgecolor='#4a148c', alpha=0.8, density=True)
-    ax2.axvline(avg_clustering, color='#d62728', linestyle='--', linewidth=2,
-                label=f'Mean Clustering (C = {avg_clustering:.4f})')
-    ax2.set_title("B. Local Clustering Coefficient Distribution", fontsize=12, fontweight='bold', pad=10)
-    ax2.set_xlabel("Clustering Coefficient (C)", fontsize=11)
-    ax2.set_ylabel("Probability Density", fontsize=11)
-    ax2.legend(frameon=True, facecolor='white', framealpha=0.9, fontsize=10)
-    ax2.grid(True, linestyle='--', alpha=0.5)
+    plt.title("Network Sample Visualization (150 Connected Nodes)", fontsize=13, fontweight='bold', pad=12)
+    plt.axis('off')
+    cbar = plt.colorbar(sc, fraction=0.035, pad=0.03)
+    cbar.set_label("Clustering Coefficient", fontsize=10)
 
     plt.tight_layout()
     fig1_path = os.path.join(RESULTS_DIR, "fig1_network_visualization.png")

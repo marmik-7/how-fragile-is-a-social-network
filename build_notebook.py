@@ -1,6 +1,6 @@
 """
 Generates the complete, self-contained Jupyter Notebook: Network_Resilience_Analysis.ipynb
-Aligned strictly with the Social Network Analysis (SNA) undergraduate syllabus.
+Simplified, readable, and viva-friendly implementation across all 5 modules.
 """
 
 import nbformat as nbf
@@ -20,26 +20,20 @@ cells.append(nbf.v4.new_markdown_cell("""# How Fragile Is a Social Network?
 
 ---
 
-### Project Team & Work Distribution
-- **Member 1 (Roll No: [PLACEHOLDER_1])**: Dataset curation, baseline network statistics, and structural visualizations (Module 1).
-- **Member 2 (Roll No: [PLACEHOLDER_2])**: Network growth model generation (Erdős–Rényi, Barabási–Albert) and comparative topology analysis (Module 2).
-- **Member 3 (Roll No: [PLACEHOLDER_3])**: Structural anomaly detection and network resilience/failure experiments (Modules 3 & 4).
-- **Member 4 (Roll No: [PLACEHOLDER_4])**: Independent Cascade information diffusion simulations, cross-module integration, and report compilation (Module 5).
+### Project Overview & Core Question
+Social networks connect individuals through friendship ties and communication pathways. A fundamental question in Social Network Analysis is: **How fragile is a social network when nodes are lost or removed?**
 
----
-
-### Executive Overview & Objectives
-Social networks form the operational backbone of modern communication, collaboration, and information dissemination. However, their structural topology also governs their vulnerability to targeted node loss and their capacity to transmit information. This mini-project conducts a comprehensive empirical study of the **Stanford SNAP Facebook Combined Ego Networks** dataset ($N = 4,039$, $E = 88,234$) through five interconnected syllabus-aligned modules:
-1. **Network Analysis & Visualization**: Computing fundamental topological metrics (degree, density, clustering, transitivity, components) and visualizing network structural layout and local clustering distributions.
-2. **Growth Model Comparison**: Evaluating how the real Facebook graph compares against Erdős–Rényi (random) and Barabási–Albert (preferential attachment) generative models.
-3. **Structural Anomaly Detection**: Identifying topological outliers using multidimensional feature extraction (degree, clustering, betweenness centrality) with an unsupervised Isolation Forest implementation.
-4. **Network Resilience Analysis**: Stress-testing network connectivity under random node removal, targeted hub removal (degree-based), and targeted bridge removal (betweenness-based).
-5. **Information Diffusion Simulation**: Simulating cascade behavior across different seed-selection strategies using the Independent Cascade (IC) model across intact and degraded network states.
+This project studies the **Stanford SNAP Facebook Combined Ego Networks** dataset ($N = 4,039$ nodes, $E = 88,234$ edges) across five focused modules:
+1. **Network Analysis & Visualization**: Compute baseline topological properties (degree, density, clustering, transitivity, components) and visualize network structure and degree distributions.
+2. **Growth Model Comparison**: Compare the empirical network against Erdős–Rényi (random) and Barabási–Albert (preferential attachment) generative models.
+3. **Structural Anomaly Detection**: Identify topological outliers using degree, clustering coefficient, and betweenness centrality with an unsupervised Isolation Forest.
+4. **Network Resilience Analysis**: Evaluate how global network connectivity degrades under random node removal, targeted hub removal (degree-based), and targeted bridge removal (betweenness-based).
+5. **Information Diffusion Simulation**: Simulate cascade spread across the network using the Independent Cascade (IC) model under different seed-selection scenarios.
 """))
 
 # Cell 1: Environment Setup & Imports
-cells.append(nbf.v4.new_markdown_cell("""## 0. Environment Setup & Dependency Loading
-First, we verify and import our analytical stack (`networkx`, `pandas`, `numpy`, `matplotlib`, `scikit-learn`, `scipy`). We also ensure that output directories are created automatically and the dataset is retrieved directly from the Stanford SNAP repository.
+cells.append(nbf.v4.new_markdown_cell("""## 0. Environment Setup & Data Loading
+We load the required Python libraries and automatically download the dataset directly from the Stanford SNAP repository.
 """))
 
 cells.append(nbf.v4.new_code_cell("""import os
@@ -58,7 +52,7 @@ from sklearn.ensemble import IsolationForest
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-# Configure clean aesthetic matplotlib styling
+# Clean plot styling
 plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['font.sans-serif'] = ['DejaVu Sans', 'Arial', 'Helvetica']
 plt.rcParams['axes.edgecolor'] = '#cccccc'
@@ -95,18 +89,13 @@ print(f"Nodes: {G.number_of_nodes():,} | Edges: {G.number_of_edges():,}")
 cells.append(nbf.v4.new_markdown_cell("""---
 ## Module 1: Network Analysis and Visualization
 
-### 1.1 Mathematical Formulation
-To quantify the macroscopic structure of the social network $G = (V, E)$, we compute the following core metrics:
-
-1. **Average Degree ($\langle k \rangle$)**:
-   $$\\langle k \\rangle = \\frac{1}{N} \\sum_{i \\in V} k_i = \\frac{2E}{N}$$
-2. **Network Density ($D$)**: The ratio of actual edges to the maximum possible edges in an undirected graph:
-   $$D = \\frac{2E}{N(N - 1)}$$
-3. **Local Clustering Coefficient ($C_i$)**: The fraction of pairs of neighbors of node $i$ that are directly connected (triadic closure):
-   $$C_i = \\frac{2 e_i}{k_i(k_i - 1)}$$
-   where $e_i$ is the number of triangles connected to node $i$. The **Average Clustering Coefficient** is $C = \\frac{1}{N} \\sum_{i \\in V} C_i$.
-4. **Global Transitivity ($T$)**: The ratio of three times the number of triangles to the number of connected triplets:
-   $$T = \\frac{3 \\times \\text{Number of Triangles}}{\\text{Number of Connected Triplets of Vertices}}$$
+### 1.1 Baseline Network Metrics
+We compute standard topological metrics to understand the macro-structure of the graph:
+- **Average Degree ($\langle k \rangle = 2E/N$)**: Average number of friends per user.
+- **Network Density ($D = \frac{2E}{N(N-1)}$)**: Fraction of all possible edges that actually exist.
+- **Average Clustering Coefficient ($C$)**: Tendency of friends of a user to also be friends with each other (triadic closure).
+- **Transitivity ($T$)**: Global ratio of triangles to connected triplets.
+- **Connected Components**: The number of isolated subgraphs and the size of the Largest Connected Component (LCC).
 """))
 
 cells.append(nbf.v4.new_code_cell("""# Compute fundamental network metrics
@@ -160,7 +149,7 @@ m1_summary
 """))
 
 cells.append(nbf.v4.new_markdown_cell("""### 1.2 Degree Distribution Visualizations
-We plot the empirical degree distribution in both linear scale (histogram with density estimation) and log-log scale. In social networks, degree distributions typically exhibit a heavy tail indicating the presence of rare but highly connected hubs.
+We plot the degree distribution in both linear and log-log scale. In social networks, the degree distribution is right-skewed and heavy-tailed: most users have a modest number of connections, while a small number of hubs have hundreds or thousands of connections.
 """))
 
 cells.append(nbf.v4.new_code_cell("""fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5), dpi=300)
@@ -193,43 +182,32 @@ plt.savefig(os.path.join(RESULTS_DIR, "fig2_degree_distribution.png"), dpi=300)
 plt.show()
 """))
 
-cells.append(nbf.v4.new_markdown_cell("""### 1.3 Network Structure Layout and Clustering Distribution
-To provide a clean, readable visual representation without hairball clutter, we visualize:
-1. **The Network Structure Layout**: A representative layout of dense core connectivity, with node sizes reflecting degree and colors reflecting local clustering coefficient.
-2. **Local Clustering Coefficient Distribution**: A histogram of $C_i$ across all 4,039 nodes, illustrating how triadic closure is distributed across the network.
+cells.append(nbf.v4.new_markdown_cell("""### 1.3 Network Graph Visualization
+Because drawing all 4,039 nodes and 88,234 edges creates an illegible black hairball, we visualize a representative connected sample of 150 nodes. Node size represents degree, and node color indicates clustering coefficient.
 """))
 
-cells.append(nbf.v4.new_code_cell("""fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7), dpi=300)
+cells.append(nbf.v4.new_code_cell("""# Visualize a clean representative sample of 150 connected nodes
+plt.figure(figsize=(9, 7.5), dpi=300)
 
-# Panel A: Network Structure Layout (core connectivity layout)
-core_nodes = [n for n, d in G.degree() if d >= 40]
-G_core = G.subgraph(core_nodes)
-pos_core = nx.spring_layout(G_core, seed=42, k=0.18, iterations=50)
-core_deg = dict(G_core.degree())
+sample_nodes = sorted(G.nodes(), key=lambda n: G.degree(n), reverse=True)[:150]
+G_sample = G.subgraph(sample_nodes)
+pos_sample = nx.spring_layout(G_sample, seed=42, k=0.25, iterations=50)
+
+sample_deg = dict(G_sample.degree())
 clustering_dict = nx.clustering(G)
-node_sizes = [core_deg[n] * 0.45 for n in G_core.nodes()]
-node_colors = [clustering_dict[n] for n in G_core.nodes()]
+node_sizes = [sample_deg[n] * 12 + 40 for n in G_sample.nodes()]
+node_colors = [clustering_dict[n] for n in G_sample.nodes()]
 
-nx.draw_networkx_edges(G_core, pos_core, ax=ax1, alpha=0.08, edge_color='#555555', width=0.5)
-sc = ax1.scatter([pos_core[n][0] for n in G_core.nodes()],
-                 [pos_core[n][1] for n in G_core.nodes()],
-                 c=node_colors, cmap='plasma', s=node_sizes, alpha=0.85, edgecolors='none')
-ax1.set_title(f"A. Network Structure Layout ({G_core.number_of_nodes()} core nodes, {G_core.number_of_edges()} edges)",
-              fontsize=12, fontweight='bold', pad=10)
-ax1.axis('off')
-cbar1 = plt.colorbar(sc, ax=ax1, fraction=0.04, pad=0.02)
-cbar1.set_label("Clustering Coefficient", fontsize=10)
+nx.draw_networkx_edges(G_sample, pos_sample, alpha=0.15, edge_color='#666666', width=0.6)
+sc = plt.scatter([pos_sample[n][0] for n in G_sample.nodes()],
+                 [pos_sample[n][1] for n in G_sample.nodes()],
+                 c=node_colors, cmap='viridis', s=node_sizes, alpha=0.9,
+                 edgecolors='black', linewidths=0.5)
 
-# Panel B: Local Clustering Coefficient Distribution
-all_clustering = list(clustering_dict.values())
-ax2.hist(all_clustering, bins=40, color='#6a1b9a', edgecolor='#4a148c', alpha=0.8, density=True)
-ax2.axvline(avg_clustering, color='#d62728', linestyle='--', linewidth=2,
-            label=f'Mean Clustering (C = {avg_clustering:.4f})')
-ax2.set_title("B. Local Clustering Coefficient Distribution", fontsize=12, fontweight='bold', pad=10)
-ax2.set_xlabel("Clustering Coefficient (C)", fontsize=11)
-ax2.set_ylabel("Probability Density", fontsize=11)
-ax2.legend(frameon=True, facecolor='white', framealpha=0.9, fontsize=10)
-ax2.grid(True, linestyle='--', alpha=0.5)
+plt.title("Network Sample Visualization (150 Connected Nodes)", fontsize=13, fontweight='bold', pad=12)
+plt.axis('off')
+cbar = plt.colorbar(sc, fraction=0.035, pad=0.03)
+cbar.set_label("Clustering Coefficient", fontsize=10)
 
 plt.tight_layout()
 plt.savefig(os.path.join(RESULTS_DIR, "fig1_network_visualization.png"), dpi=300)
@@ -240,21 +218,18 @@ plt.show()
 cells.append(nbf.v4.new_markdown_cell("""---
 ## Module 2: Network Growth Model Comparison
 
-### 2.1 Theoretical Framework
-To understand how the real Facebook graph formed, we compare it against two foundational synthetic models parameterized to match the size ($N = 4,039$) and approximate average degree ($\langle k \rangle \approx 43.7$):
+### 2.1 Model Foundations
+To understand how social network structure emerges, we compare the real Facebook graph against two baseline generative models parameterized to match the real network size ($N = 4,039$) and average degree ($\langle k \rangle \approx 43.7$):
 
 1. **Erdős–Rényi (ER) Random Graph Model**:
-   - Every pair of vertices has independent edge probability $p$:
-     $$p = \\frac{2E}{N(N-1)} \\approx 0.01082$$
-   - Degree distribution is Poisson/Binomial: $P(k) = e^{-\\langle k \\rangle} \\frac{\\langle k \\rangle^k}{k!}$.
-   - Expected clustering coefficient is very low: $\\mathbb{E}[C_{ER}] = p \\approx 0.0108$.
-   - **Hypothesis**: The ER model cannot explain social networks because it lacks both community clustering and heavy-tailed hubs.
+   - Edges are formed independently at random with probability $p = 2E / [N(N-1)] \approx 0.01082$.
+   - Yields a narrow binomial/Poisson degree distribution without central hubs.
+   - Clustering is very low: $\mathbb{E}[C] = p \approx 0.0108$.
 
 2. **Barabási–Albert (BA) Preferential Attachment Model**:
-   - Serves as the canonical baseline for preferential attachment ("rich-get-richer" growth): each new node attaches to $m = \\lfloor \\langle k \\rangle / 2 \\rfloor = 22$ existing nodes with probability proportional to their degree:
-     $$\\Pi(i) = \\frac{k_i}{\\sum_j k_j}$$
-   - Generates a heavy-tailed degree distribution with prominent hubs.
-   - Clustering coefficient decays with network size: $C_{BA} \\sim \\frac{(\\ln N)^2}{N}$.
+   - Models network growth where incoming nodes attach preferentially to already popular nodes ($m = 22$ edges per node).
+   - Produces a heavy-tailed degree distribution with prominent hubs.
+   - However, it generates low clustering because it lacks local triadic closure.
 """))
 
 cells.append(nbf.v4.new_code_cell("""N = G.number_of_nodes()
@@ -299,8 +274,8 @@ df_models.to_csv(os.path.join(RESULTS_DIR, "table2_model_comparison.csv"), index
 df_models
 """))
 
-cells.append(nbf.v4.new_markdown_cell("""### 2.2 Comparison Visualizations and Analysis
-We visualize the degree distribution overlays and key structural properties across the three networks.
+cells.append(nbf.v4.new_markdown_cell("""### 2.2 Model Comparison Plots
+We compare the degree distributions and structural metrics across all three networks.
 """))
 
 cells.append(nbf.v4.new_code_cell("""fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6), dpi=300)
@@ -345,28 +320,25 @@ plt.savefig(os.path.join(RESULTS_DIR, "fig3_model_comparison.png"), dpi=300)
 plt.show()
 """))
 
-cells.append(nbf.v4.new_markdown_cell("""### 2.3 Key Findings on Network Growth
-From the empirical results in Table 2:
-1. **Erdős–Rényi failure**: ER exhibits a peaked, narrow binomial degree distribution ($k_{\\max} = 67$) with near-zero clustering ($C = 0.0108$), completely failing to reflect the social dynamics of real humans.
-2. **Barabási–Albert preferential attachment**: BA successfully reproduces a heavy-tail degree distribution and hub emergence ($k_{\\max} = 522$), but its clustering coefficient ($C = 0.0382$) is dramatically lower than the real network ($C = 0.6055$).
-3. **Hybrid reality of Social Networks**: Real social networks combine preferential attachment (popular individuals attract more links) with strong **triadic closure and homophily** (friends of friends become friends), producing both a hub-dominated structure and high clustering coefficients.
+cells.append(nbf.v4.new_markdown_cell("""### 2.3 Findings on Growth Models
+1. **Erdős–Rényi limitation**: ER produces a peaked, narrow degree distribution ($k_{\\max} = 67$) with near-zero clustering ($C = 0.0108$), failing to reflect human social networks.
+2. **Barabási–Albert preferential attachment**: BA reproduces hub emergence ($k_{\\max} = 522$), but yields low clustering ($C = 0.0382$).
+3. **Synthesis**: Real social networks combine preferential attachment (popular individuals attract links) with **triadic closure and homophily** ("friends of friends become friends"), yielding both a hub-dominated structure and high clustering ($C = 0.6055$).
 """))
 
 # Module 3: Structural Anomaly Detection
 cells.append(nbf.v4.new_markdown_cell("""---
 ## Module 3: Structural Anomaly Detection
 
-### 3.1 Feature Extraction and Unsupervised Anomaly Detection
-To detect topologically unusual nodes without assuming a parametric distribution, we represent each node $i$ as a 3-dimensional structural feature vector:
-$$\\mathbf{x}_i = [k_i, C_i, B_i]^T$$
-where:
-- $k_i$: Node degree (local connectivity)
-- $C_i$: Local clustering coefficient (neighborhood cohesion)
-- $B_i$: Approximate betweenness centrality (brokerage role across the global graph, approximated using $k = 150$ pivots)
+### 3.1 Feature Extraction and Isolation Forest Method
+We characterize each node $i$ using three fundamental structural features:
+- **Degree ($k_i$)**: Local connectivity.
+- **Clustering Coefficient ($C_i$)**: Local neighbor interconnectedness.
+- **Betweenness Centrality ($B_i$)**: Global brokerage role (fraction of shortest paths traversing node $i$, approximated using $k = 150$ pivots).
 
-We implement **Isolation Forest** (`sklearn.ensemble.IsolationForest`) as an unsupervised computational method to identify structural outliers based on these three features. Structural outliers require significantly fewer random splits to isolate and receive lower decision scores.
+We apply **Isolation Forest** as an unsupervised computational method to identify nodes with structurally unusual combinations of these features (contamination set to 1.5%, ~60 nodes).
 
-> **Important Clarification**: Flagged nodes are **purely topological outliers** (e.g., massive hubs, bridge nodes between distinct communities, or isolated cliques). They **must not** be labeled as malicious accounts, bots, or fraudulent actors without behavioral interaction data.
+> **Clarification**: Detected nodes are **structural/topological outliers** (such as high-degree central hubs or articulation bridges between subgraphs), **not** malicious users, bots, or security threats.
 """))
 
 cells.append(nbf.v4.new_code_cell("""# Compute structural feature matrix
@@ -421,7 +393,7 @@ ax1.set_ylabel("Clustering Coefficient (C)", fontsize=11)
 ax1.legend(frameon=True, facecolor='white', framealpha=0.9)
 ax1.grid(True, linestyle='--', alpha=0.5)
 
-# Annotate top extreme outliers
+# Annotate representative outliers
 for _, row in anomalies.head(4).iterrows():
     ax1.annotate(f"Node {int(row['node_id'])}",
                  (row['degree'], row['clustering']),
@@ -448,32 +420,31 @@ plt.savefig(os.path.join(RESULTS_DIR, "fig4_structural_anomalies.png"), dpi=300)
 plt.show()
 """))
 
-cells.append(nbf.v4.new_markdown_cell("""### 3.3 Interpretation of Flagged Outliers
-Inspection of the flagged nodes reveals distinct structural archetypes:
-1. **Central Connectors (Nodes 107, 1684, 1912, 3437, 0)**: Node 107 has degree 1,045 and controls nearly 50% of all shortest paths ($B_{107} \\approx 0.498$), with low clustering ($C \\approx 0.049$) because its neighbors belong to distinct sub-groups.
-2. **Strategic Low-Degree Bridges (e.g., Node 860)**: Has a degree of only 2 and clustering of 0.0, yet exhibits an unusually elevated betweenness centrality ($B_{860} \\approx 0.0505$). It functions as a critical articulation link between disconnected communities.
+cells.append(nbf.v4.new_markdown_cell("""### 3.3 Representative Structural Outlier Profiles
+Inspection reveals two clear structural profiles:
+1. **Central Hubs (e.g., Node 107)**: Very high degree ($k = 1,045$) and high betweenness ($B_{107} \\approx 0.498$), with low clustering ($C \\approx 0.049$) because its neighbors belong to distinct sub-groups.
+2. **Articulation Bridges (e.g., Node 860)**: Low degree ($k = 2$) and zero clustering ($C = 0.0$), yet elevated betweenness ($B_{860} \\approx 0.0505$). It functions as a single bridge connecting two otherwise separated components.
 """))
 
 # Module 4: Network Resilience Analysis
 cells.append(nbf.v4.new_markdown_cell("""---
 ## Module 4: Network Resilience Analysis (Main Experiment)
 
-### 4.1 Methodology & Node Removal Strategies
-Network resilience measures the ability of a system to maintain macroscopic connectivity in the presence of node loss. We simulate three progressive node removal strategies:
-1. **Random Node Removal**: Simulates unbiased, stochastic outages (averaged over 10 independent random trials to compute mean and standard deviation).
-2. **Targeted Hub Removal (Degree-based)**: Nodes removed in descending order of initial degree $k_i$ (systematic elimination of central hubs).
-3. **Targeted Bridge Removal (Betweenness-based)**: Nodes removed in descending order of initial betweenness centrality $B_i$ (systematic elimination of bridge bottlenecks).
+### 4.1 Node Removal Strategies
+Network resilience answers the central project question: **How fragile is the social network?**
+We remove different types of nodes and observe how much of the network remains connected by measuring the **Relative Size of the Largest Connected Component ($|LCC|/N_0$)**:
 
-We remove nodes in increments of 5% up to 30% of the initial network ($f \\in [0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]$).
-At each step, we measure the **Relative Size of the Largest Connected Component (LCC)**:
-$$S(f) = \\frac{|LCC(f)|}{N_0}$$
-where $N_0 = 4,039$. Fixed initial rankings are used to keep computation manageable.
+1. **Random Node Removal**: Removes nodes uniformly at random (averaged over 10 trials).
+2. **Targeted Hub Removal (Degree-based)**: Removes nodes in descending order of initial degree $k_i$.
+3. **Targeted Bridge Removal (Betweenness-based)**: Removes nodes in descending order of initial betweenness $B_i$.
+
+We test removal fractions $f \in [0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]$ (0% to 30% of $N_0 = 4,039$).
 """))
 
 cells.append(nbf.v4.new_code_cell("""N0 = G.number_of_nodes()
 fractions = [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]
 
-# Pre-ranked lists based on initial intact network properties
+# Pre-ranked node lists based on initial intact network properties
 degrees_dict = dict(G.degree())
 deg_ranked = sorted(degrees_dict, key=degrees_dict.get, reverse=True)
 bet_ranked = sorted(bet_dict, key=bet_dict.get, reverse=True)
@@ -556,13 +527,11 @@ plt.savefig(os.path.join(RESULTS_DIR, "fig5_network_resilience.png"), dpi=300)
 plt.show()
 """))
 
-cells.append(nbf.v4.new_markdown_cell("""### 4.3 Resilience Insights and Fragmentation Dynamics
-The empirical curves demonstrate a fundamental principle in network science:
-1. **Extreme Robustness to Random Failure**: Under random removal, even after losing 30% of all nodes, the network retains an LCC of **66.36%**. This occurs because the vast majority of nodes have low degree, meaning random failures rarely hit the structural backbone.
-2. **Vulnerability to Hub Removal**: Removing the top 15% to 30% hubs steadily degrades the network ($S = 0.7017$ at 15%, dropping to $0.4008$ at 30%).
-3. **Catastrophic Fragility to Bridge Removal**: Removing merely **5% of the highest-betweenness nodes causes immediate network collapse**, shrinking the LCC from 100% to **29.96%**! At 10% removal, it drops to **21.54%**.
-   - *Why does bridge removal fragment the network so much faster than hub removal?*
-   High-degree hubs are predominantly local to dense community clusters. In contrast, the nodes with highest betweenness centrality act as the **inter-community bridges (bottlenecks)**. Eliminating betweenness bridges instantly severs the global pathways between clusters, fragmenting the network into isolated islands.
+cells.append(nbf.v4.new_markdown_cell("""### 4.3 Resilience Insights
+The results demonstrate a clear contrast:
+1. **Robustness to Random Node Loss**: Under random node removal, even losing 30% of all nodes leaves **66.36%** of the network connected in the giant component. This occurs because random removal mostly selects low-degree peripheral nodes.
+2. **Fragility to Targeted Bridge Removal**: Removing just **5% of the highest-betweenness bridge nodes collapses the giant component to 29.96%**, and 10% drops it to **21.54%**.
+3. **Hub Removal vs. Bridge Removal**: High-degree hubs are mostly local to dense clusters. High-betweenness nodes act as inter-community bridges. Removing these bridges severs the paths connecting distinct groups, fragmenting the network into isolated components.
 """))
 
 # Module 5: Information Diffusion Simulation
@@ -570,19 +539,17 @@ cells.append(nbf.v4.new_markdown_cell("""---
 ## Module 5: Information Diffusion Simulation (Independent Cascade)
 
 ### 5.1 Independent Cascade (IC) Model Mechanics
-To understand how structural topology and node centrality govern information transmission, we simulate cascade behavior under different seed-selection strategies using the **Independent Cascade (IC) Model** (Kempe et al., 2003):
-- **Initialization**: A single seed node $s$ is activated at $t = 0$; all other nodes are inactive.
-- **Propagation**: At time step $t$, each newly activated node $u$ has a single chance to activate each inactive neighbor $v$ with independent probability $p = 0.03$.
-- **Termination**: The process runs until no newly activated nodes emerge.
+To examine how structural position influences information flow, we simulate diffusion using the **Independent Cascade (IC) Model**:
+- **Setup**: Start with one active seed node $s$ at $t = 0$.
+- **Spreading**: At each time step $t$, each newly activated node gets one chance to activate each inactive neighbor with propagation probability $p = 0.03$.
+- **Stop**: The simulation ends when no new nodes become active.
 
-We compare three distinct operational scenarios:
-1. **Scenario 1**: Random starting seed node in the intact network.
-2. **Scenario 2**: High-degree hub seed (Node 107) in the intact network.
-3. **Scenario 3**: High-degree seed in the degraded network (after 10% targeted hub removal).
+We compare three seed-selection scenarios across **40 Monte Carlo runs**:
+1. **Random Seed**: A uniform random node in the intact network.
+2. **High-Degree Seed (Hub)**: Node 107 ($k = 1,045$) in the intact network.
+3. **High-Degree Seed in Degraded Network**: The top remaining hub after 10% targeted hub removal.
 
-We run **40 simulations per scenario** using reproducible pseudo-random seeds.
-
-> **Clarification**: These are **computational simulations** of cascade dynamics under the Independent Cascade model, not observations of empirical Facebook post histories.
+> **Note**: These are computational simulations of cascade dynamics, not observations of real user post histories.
 """))
 
 cells.append(nbf.v4.new_code_cell("""def simulate_independent_cascade(graph, seed, p=0.03, rng=None):
@@ -665,8 +632,8 @@ df_diff.to_csv(os.path.join(RESULTS_DIR, "table5_diffusion_simulation.csv"), ind
 df_diff
 """))
 
-cells.append(nbf.v4.new_markdown_cell("""### 5.2 Diffusion Simulation Visualizations
-We plot the average network reach across strategies and the step-by-step cascade progression curves.
+cells.append(nbf.v4.new_markdown_cell("""### 5.2 Diffusion Visualizations
+We plot the average network reach across strategies and step-by-step cascade trajectories.
 """))
 
 cells.append(nbf.v4.new_code_cell("""fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6), dpi=300)
@@ -706,25 +673,25 @@ plt.show()
 """))
 
 cells.append(nbf.v4.new_markdown_cell("""### 5.3 Diffusion Results Analysis
-1. **Diffusion from Structurally Important Nodes**: In the intact network, initiating a cascade from the top hub (Node 107) reaches an average of **1,091 nodes (27.01% of the network)** in 19.2 steps. By contrast, a random seed reaches only **403 nodes (9.98%)** with high variance.
-2. **Impact of Structural Damage on Spreading**: In the degraded network (10% targeted hub removal), initiating a cascade from the highest remaining hub reaches only **21.8 nodes (0.54% of the original network)**.
-3. **Synthesis**: Network structural connectivity directly dictates dynamic diffusion capacity. Removing central hubs dismantles transmission bridges, confining information cascades into small local components.
+1. **Hub Advantage**: Initiating diffusion from the primary hub reaches on average **1,091 nodes (27.01% of the network)** in 19.2 steps. A random seed reaches **403 nodes (9.98%)** with large variance.
+2. **Impact of Structural Damage**: In the degraded network (after 10% hub removal), cascade reach collapses to only **21.8 nodes (0.54%)**.
+3. **Conclusion**: Network structure directly governs dynamic spreading. When key hubs and bridges are removed, information cascades are confined to small local components.
 """))
 
 # Cell: Conclusion & Deliverables Summary
 cells.append(nbf.v4.new_markdown_cell("""---
 ## 6. Project Synthesis & Conclusion
 
-This mini-project investigated network structure, growth dynamics, structural outliers, topological resilience, and information spreading on the Stanford SNAP Facebook Combined Ego dataset.
+This mini-project investigated network structure, growth models, structural outliers, resilience under node removal, and information diffusion on the Stanford SNAP Facebook Combined Ego dataset.
 
 ### Summary of Key Findings:
-| Module | Core Insight | Key Numerical Evidence |
+| Module | Core Question | Key Numerical Finding |
 | :--- | :--- | :--- |
-| **1. Topology** | High clustering and heavy-tail hub structure | $N=4,039$, $E=88,234$, $\langle k \rangle = 43.69$, $C=0.6055$, $k_{\\max}=1,045$ |
-| **2. Growth Models** | Social networks require both preferential attachment and triadic closure | Real $C=0.6055$ vs ER $C=0.0108$ vs BA $C=0.0382$ |
-| **3. Anomalies** | Isolation Forest identifies key structural super-hubs and bridges | 61 outliers identified (1.51%), Node 107 betweenness $\\approx 0.498$ |
-| **4. Resilience** | Extreme robustness to random failure, extreme fragility to bridge removal | At $f=0.05$: Random LCC = 94.33%, Hub Removal = 92.82%, Bridge Removal = 29.96% |
-| **5. Diffusion** | Information spread collapses precipitously in structurally degraded graphs | Hub in intact network reaches 27.01%; Hub in degraded network reaches 0.54% |
+| **1. Topology** | What is the basic structure? | $N=4,039$, $E=88,234$, $\langle k \rangle = 43.69$, $C=0.6055$, $k_{\\max}=1,045$ |
+| **2. Growth Models** | How does it compare to ER & BA? | Real $C=0.6055$ vs ER $C=0.0108$ vs BA $C=0.0382$ |
+| **3. Anomalies** | Which nodes are structural outliers? | 61 outliers identified (1.51%), Node 107 betweenness $\\approx 0.498$ |
+| **4. Resilience** | How fragile is the network? | At 5% removal: Random LCC = 94.33%, Hub Removal = 92.82%, Bridge Removal = 29.96% |
+| **5. Diffusion** | How does damage affect cascades? | Hub in intact network reaches 27.01%; Hub in degraded network reaches 0.54% |
 
 All figures and CSV tables are preserved in the `results/` directory.
 """))
